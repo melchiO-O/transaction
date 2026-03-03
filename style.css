@@ -1,36 +1,185 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;600;700&display=swap');
 
-body{
-    font-family: 'Fira Sans', sans-serif;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    height: 100vh;
-    background-color: aliceblue;
+:root {
+  --brown-dark:  #3b2314;
+  --brown-mid:   #7a4528;
+  --brown-header:#c8a882;
+  --brown-pale:  #f0e0d0;
+  --cream:       #fafafa;
+  --white:       #ffffff;
+  --text:        #1a1a1a;
+  --text-muted:  #8a6652;
+  --error:       #cc0000;
 }
 
-h2{
-    text-align: center;
-    font-family: 'Fira Sans', sans-serif;
-    font-weight: bold;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Fira Sans', sans-serif;
+  background: var(--white);
+  max-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px 24px;
+  margin: 10px;
+  color: var(--text);
 }
 
-form{
-    font-family: 'Fisa Sans', sans-serif;
-padding: 10px;
-margin: 10px;
+.container {
+  width: 100%;
+  max-width: 680px;
+  animation: fadeUp 0.5s ease both;
 }
 
-.container{
-    padding: 20px;
-    margin: auto;
-    font-family: serif;
-    box-sizing: border-box;
-    max-width: 800px;
-    width: 100%;
-    background-color: aliceblue;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    border-radius: 10px;
+/* Error message — above the title */
+.error {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--error);
+  margin-bottom: 12px;
+}
+
+/* Page title */
+h2 {
+  font-family: 'Fira Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--text);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--brown-mid);
+}
+
+button[type="submit"] {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px;
+  width: 100%;
+  background: var(--brown-dark);
+  color: var(--white);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover { background: var(--brown-mid); }
+
+/* Links */
+a {
+  font-family: 'Fira Sans', sans-serif;
+  color: var(--brown-mid);
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover { text-decoration: underline; color: var(--brown-dark); }
+
+.link-add {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--brown-mid);
+  border: 1.5px solid var(--brown-pale);
+  padding: 7px 16px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+.link-add:hover {
+  background: var(--brown-pale);
+  text-decoration: none;
+}
+
+.link-secondary {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Table */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+table th {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--brown-header);
+  padding: 12px 16px;
+}
+
+table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #e8e8e8;
+  color: var(--text);
+}
+
+table tbody tr:last-child td { border-bottom: none; }
+table tbody tr:hover { background: #fdf8f4; }
+
+.action-edit   { color: var(--brown-mid); font-size: 0.88rem; }
+.action-delete { color: var(--error);     font-size: 0.88rem; }
+.action-delete:hover { color: #990000; }
+
+@media (max-width: 540px) {
+  h2 { font-size: 1.4rem; }
+  table th, table td { padding: 10px 10px; }
 }
 
 
+/* ── Page transition ── */
+body {
+    animation: pageReveal 0.5s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+@keyframes pageReveal {
+    0%   { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
